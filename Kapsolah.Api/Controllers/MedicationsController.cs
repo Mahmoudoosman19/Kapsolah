@@ -47,8 +47,10 @@ namespace Kapsolah.Api.Controllers
                 return NotFound();
             var data = _mapper.Map<Medication, MedicationToReturnDto>(med);
             return Ok(data);
-            //
+            
         }
+
+      
         #endregion
 
     }

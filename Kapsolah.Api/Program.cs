@@ -1,5 +1,4 @@
-
-using Kapsolah.Api.Dtos;
+using Kapsolah.Api.Dtos.Helpers;
 using Kapsolah.Core.IRepository;
 using Kapsolah.Repository;
 using Kapsolah.Repository.Data;
@@ -49,8 +48,9 @@ namespace Kapsolah.Api
 
             app.UseHttpsRedirection();
 
-            app.UseAuthorization();
+            app.UseStaticFiles();
 
+            app.UseAuthorization();
 
             app.MapControllers();
 
