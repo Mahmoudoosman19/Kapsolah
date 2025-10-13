@@ -1,0 +1,6 @@
+@Kapsolah.Api_HostAddress = http://localhost:5069
+
+GET {{Kapsolah.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

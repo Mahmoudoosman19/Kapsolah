@@ -1,0 +1,162 @@
+[
+  {
+    "Name": "Panadol Extra",
+    "Description": "Effective pain relief and fever reduction. Contains paracetamol and caffeine for faster action.",
+    "Price": 45,
+    "PictureUrl": "images/products/panadol-extra.png",
+    "CategoryId": 1,
+    "BrandId": 1
+  },
+  {
+    "Name": "Augmentin 1g Tablets",
+    "Description": "Broad-spectrum antibiotic for bacterial infections. Contains amoxicillin and clavulanic acid.",
+    "Price": 120,
+    "PictureUrl": "images/products/augmentin-1g.png",
+    "CategoryId": 2,
+    "BrandId": 2
+  },
+  {
+    "Name": "Cataflam 50mg",
+    "Description": "Anti-inflammatory and pain relief for muscle and joint pain. Contains diclofenac potassium.",
+    "Price": 60,
+    "PictureUrl": "images/products/cataflam-50.png",
+    "CategoryId": 3,
+    "BrandId": 3
+  },
+  {
+    "Name": "Brufen 600mg",
+    "Description": "Pain relief and anti-inflammatory used for headaches, fever, and arthritis.",
+    "Price": 75,
+    "PictureUrl": "images/products/brufen-600.png",
+    "CategoryId": 3,
+    "BrandId": 3
+  },
+  {
+    "Name": "Concor 5mg",
+    "Description": "Used for hypertension and heart rate control. Contains bisoprolol fumarate.",
+    "Price": 80,
+    "PictureUrl": "images/products/concor-5.png",
+    "CategoryId": 4,
+    "BrandId": 4
+  },
+  {
+    "Name": "Neurobion Ampoules",
+    "Description": "Vitamin B complex injection for nerve pain and deficiency treatment.",
+    "Price": 95,
+    "PictureUrl": "images/products/neurobion-amp.png",
+    "CategoryId": 5,
+    "BrandId": 5
+  },
+  {
+    "Name": "Flagyl 500mg",
+    "Description": "Antibiotic and antiprotozoal used for gastrointestinal and bacterial infections.",
+    "Price": 50,
+    "PictureUrl": "images/products/flagyl-500.png",
+    "CategoryId": 2,
+    "BrandId": 2
+  },
+  {
+    "Name": "Motilium 10mg",
+    "Description": "Used for nausea, vomiting, and indigestion. Contains domperidone.",
+    "Price": 70,
+    "PictureUrl": "images/products/motilium-10.png",
+    "CategoryId": 6,
+    "BrandId": 6
+  },
+  {
+    "Name": "Claritin 10mg",
+    "Description": "Antihistamine for allergy relief. Contains loratadine for 24-hour action.",
+    "Price": 65,
+    "PictureUrl": "images/products/claritin-10.png",
+    "CategoryId": 7,
+    "BrandId": 7
+  },
+  {
+    "Name": "Ventolin Inhaler",
+    "Description": "Relieves asthma symptoms and shortness of breath. Contains salbutamol.",
+    "Price": 110,
+    "PictureUrl": "images/products/ventolin-inhaler.png",
+    "CategoryId": 8,
+    "BrandId": 8
+  },
+  {
+    "Name": "Gaviscon Double Action",
+    "Description": "Relieves heartburn and acid reflux fast. Dual action formula for protection and neutralization.",
+    "Price": 95,
+    "PictureUrl": "images/products/gaviscon-double.png",
+    "CategoryId": 6,
+    "BrandId": 9
+  },
+  {
+    "Name": "Crestor 10mg",
+    "Description": "Cholesterol-lowering medication. Contains rosuvastatin for effective lipid control.",
+    "Price": 150,
+    "PictureUrl": "images/products/crestor-10.png",
+    "CategoryId": 9,
+    "BrandId": 10
+  },
+  {
+    "Name": "Glucophage 500mg",
+    "Description": "Used to control blood sugar levels in type 2 diabetes. Contains metformin.",
+    "Price": 85,
+    "PictureUrl": "images/products/glucophage-500.png",
+    "CategoryId": 10,
+    "BrandId": 11
+  },
+  {
+    "Name": "Xatral XL 10mg",
+    "Description": "Used for urinary symptoms related to prostate enlargement. Contains alfuzosin.",
+    "Price": 130,
+    "PictureUrl": "images/products/xatral-xl.png",
+    "CategoryId": 11,
+    "BrandId": 12
+  },
+  {
+    "Name": "Adol 500mg",
+    "Description": "Effective pain relief and fever reducer. Gentle on the stomach.",
+    "Price": 40,
+    "PictureUrl": "images/products/adol-500.png",
+    "CategoryId": 1,
+    "BrandId": 13
+  },
+  {
+    "Name": "Telfast 180mg",
+    "Description": "Non-drowsy antihistamine for allergy and hay fever relief.",
+    "Price": 90,
+    "PictureUrl": "images/products/telfast-180.png",
+    "CategoryId": 7,
+    "BrandId": 14
+  },
+  {
+    "Name": "Nexium 20mg",
+    "Description": "Reduces stomach acid and treats reflux. Contains esomeprazole.",
+    "Price": 140,
+    "PictureUrl": "images/products/nexium-20.png",
+    "CategoryId": 6,
+    "BrandId": 15
+  },
+  {
+    "Name": "Amoclan 625mg",
+    "Description": "Antibiotic used for respiratory and skin infections. Combination of amoxicillin and clavulanic acid.",
+    "Price": 110,
+    "PictureUrl": "images/products/amoclan-625.png",
+    "CategoryId": 2,
+    "BrandId": 16
+  },
+  {
+    "Name": "Buscopan 10mg",
+    "Description": "Relieves abdominal cramps and stomach pain. Contains hyoscine butylbromide.",
+    "Price": 55,
+    "PictureUrl": "images/products/buscopan-10.png",
+    "CategoryId": 6,
+    "BrandId": 17
+  },
+  {
+    "Name": "Otrivin Nasal Spray",
+    "Description": "Fast relief from nasal congestion due to cold or allergy. Contains xylometazoline.",
+    "Price": 75,
+    "PictureUrl": "images/products/otrivin-spray.png",
+    "CategoryId": 7,
+    "BrandId": 18
+  }
+]
