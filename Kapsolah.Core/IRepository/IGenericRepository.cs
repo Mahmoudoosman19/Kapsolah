@@ -16,5 +16,7 @@ namespace Kapsolah.Core.IRepository
 
         Task<T?> GetWithSpecsAsync(ISpecifications<T> spec);
         Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
+
+        Task<int> GetCount(ISpecifications<T> spec);
     }
 }

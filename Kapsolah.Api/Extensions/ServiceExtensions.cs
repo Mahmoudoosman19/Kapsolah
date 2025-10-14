@@ -1,6 +1,44 @@
-﻿namespace Kabsolah.Api.Extensions
+﻿
+using Kapsolah.Api.Dtos.Helpers;
+using Kapsolah.Api.Errors;
+using Kapsolah.Core.IRepository;
+using Kapsolah.Repository;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Kabsolah.Api.Extensions
 {
-    public class ServiceExtensions
+    public static class ServiceExtensions 
     {
+        public static IServiceCollection AddAppicationServices(this IServiceCollection services)
+        {
+
+            #region Register Services
+            services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            services.AddScoped(typeof(IBasketRepository), typeof(BasketRepository));
+            #endregion
+
+            services.AddAutoMapper(typeof(MappingProfiles));
+
+            #region Error Handling
+            services.Configure<ApiBehaviorOptions>(options =>
+               {
+                   options.InvalidModelStateResponseFactory = (actionContext) =>
+                   {
+                       var errors = actionContext.ModelState.Where(p => p.Value.Errors.Count() > 0)
+                           .SelectMany(p => p.Value.Errors)
+                           .Select(p => p.ErrorMessage)
+                           .ToList();
+                       var validationErrorResponse = new ApiValidationErrorResponse()
+                       {
+                           Errors = errors
+                       };
+                       return new BadRequestObjectResult(validationErrorResponse);
+                   };
+               }); 
+            #endregion
+
+
+            return services;
+        }
     }
 }
