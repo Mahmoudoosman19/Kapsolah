@@ -35,6 +35,11 @@ namespace Kapsolah.Repository
             throw new NotImplementedException();
         }
 
+        public async Task<int> GetCount(ISpecifications<T> spec)
+        {
+            return await ApplySpecs(spec).CountAsync();
+        }
+
         public async Task<T?> GetWithSpecsAsync(ISpecifications<T> spec)
         {
             return await ApplySpecs(spec).FirstOrDefaultAsync();

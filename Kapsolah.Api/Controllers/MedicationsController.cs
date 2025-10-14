@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Kapsolah.Api.Dtos;
+using Kapsolah.Api.Dtos.Helpers;
 using Kapsolah.Core.IRepository;
 using Kapsolah.Core.Model.Medication;
 using Kapsolah.Core.Specifications;
@@ -29,13 +30,17 @@ namespace Kapsolah.Api.Controllers
 
         #region Methods
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<MedicationToReturnDto>>> GetAllMedications()
+        public async Task<ActionResult<IEnumerable<Pagination<MedicationToReturnDto>>>> GetAllMedications([FromQuery]MedicationSpecificationsParams medParams)
         {
-            var spec = new MedicationWithBrandAndCategorySpecs();
+            var spec = new MedicationWithBrandAndCategorySpecs(medParams);
             var meds = await _medRepo.GetAllWithSpecAsync(spec);
 
+            var countSpec = new MedicationWithFiltersForCountSpecs(medParams);
+            var count= await _medRepo.GetCount(countSpec);
+
             var data = _mapper.Map<IReadOnlyList<Medication>,IReadOnlyList<MedicationToReturnDto>>(meds);
-            return Ok(data);
+
+            return Ok(new Pagination<MedicationToReturnDto>(medParams.PageIndex,medParams.PageSize,count,data));
         }
 
         [HttpGet("{id}")]

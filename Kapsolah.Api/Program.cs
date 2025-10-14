@@ -1,10 +1,15 @@
+using Kabsolah.Api.Extensions;
 using Kapsolah.Api.Dtos.Helpers;
+using Kapsolah.Api.Errors;
+using Kapsolah.Api.Middlewares;
 using Kapsolah.Core.IRepository;
 using Kapsolah.Repository;
 using Kapsolah.Repository.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 using System.Threading.Tasks;
 
 
@@ -16,6 +21,8 @@ namespace Kapsolah.Api
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            
+            #region Configure Services
 
             // Add services to the container.
 
@@ -23,27 +30,35 @@ namespace Kapsolah.Api
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddAutoMapper(typeof(MappingProfiles));
 
             #region DbConnection String
             builder.Services.AddDbContext<KapsolahContext>(options =>
-              {
-                  options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
-              }); 
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
+            });
+            // redis
+            builder.Services.AddSingleton<IConnectionMultiplexer>((service) =>
+            {
+                var connection = builder.Configuration.GetConnectionString("redis");
+                return ConnectionMultiplexer.Connect(connection);
+            });
             #endregion
-            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+            builder.Services.AddAppicationServices(); 
+            #endregion
+
 
             var app = builder.Build();
 
 
+            #region Configure Kestrel MiddleWares
+            app.UseMiddleware<ExceptionMiddleware>();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
-           
 
 
             app.UseHttpsRedirection();
@@ -52,7 +67,8 @@ namespace Kapsolah.Api
 
             app.UseAuthorization();
 
-            app.MapControllers();
+            app.MapControllers(); 
+            #endregion
 
             #region Updating Db and Seeding
             using var scope = app.Services.CreateScope();
