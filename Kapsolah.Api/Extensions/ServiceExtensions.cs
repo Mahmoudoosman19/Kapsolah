@@ -2,7 +2,12 @@
 using Kapsolah.Api.Dtos.Helpers;
 using Kapsolah.Api.Errors;
 using Kapsolah.Core.IRepository;
+using Kapsolah.Core.IService;
+using Kapsolah.Core.Model.Identity;
 using Kapsolah.Repository;
+using Kapsolah.Repository.Identity;
+using Kapsolah.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Kabsolah.Api.Extensions
@@ -13,8 +18,13 @@ namespace Kabsolah.Api.Extensions
         {
 
             #region Register Services
-            services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            //services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped(typeof(IBasketRepository), typeof(BasketRepository));
+            services.AddScoped(typeof(IUnitOfWork),typeof(UnitOfWork));
+            services.AddScoped<IOrderService, OrderService>();
+
+            services.AddIdentity<AppUser, IdentityRole>()
+               .AddEntityFrameworkStores<AppIdentityDbContext>();
             #endregion
 
             services.AddAutoMapper(typeof(MappingProfiles));

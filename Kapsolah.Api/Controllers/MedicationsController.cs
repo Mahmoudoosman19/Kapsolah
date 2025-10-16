@@ -15,15 +15,17 @@ namespace Kapsolah.Api.Controllers
     public class MedicationsController : ControllerBase
     {
         #region Fildes
-        private readonly IGenericRepository<Medication> _medRepo;
+        //private readonly IGenericRepository<Medication> _medRepo;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
         #endregion
 
         #region Ctor
-        public MedicationsController(IGenericRepository<Medication> repository, IMapper mapper)
+        public MedicationsController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _medRepo = repository;
+          
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
         #endregion
@@ -33,10 +35,10 @@ namespace Kapsolah.Api.Controllers
         public async Task<ActionResult<IEnumerable<Pagination<MedicationToReturnDto>>>> GetAllMedications([FromQuery]MedicationSpecificationsParams medParams)
         {
             var spec = new MedicationWithBrandAndCategorySpecs(medParams);
-            var meds = await _medRepo.GetAllWithSpecAsync(spec);
+            var meds = await _unitOfWork.Repository<Medication>().GetAllWithSpecAsync(spec);
 
             var countSpec = new MedicationWithFiltersForCountSpecs(medParams);
-            var count= await _medRepo.GetCount(countSpec);
+            var count= await _unitOfWork.Repository<Medication>().GetCount(countSpec);
 
             var data = _mapper.Map<IReadOnlyList<Medication>,IReadOnlyList<MedicationToReturnDto>>(meds);
 
@@ -47,7 +49,7 @@ namespace Kapsolah.Api.Controllers
         public async Task<ActionResult<MedicationToReturnDto>> GetMedication(int id)
         {
             var spec = new MedicationWithBrandAndCategorySpecs(id);
-            var med = await _medRepo.GetWithSpecsAsync(spec);
+            var med = await _unitOfWork.Repository<Medication>().GetWithSpecsAsync(spec);
             if (med == null)
                 return NotFound();
             var data = _mapper.Map<Medication, MedicationToReturnDto>(med);

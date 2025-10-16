@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Kapsolah.Core.Model.Basket;
 using Kapsolah.Core.Model.Medication;
+using Kapsolah.Core.Model.Order_Aggregate;
 
 namespace Kapsolah.Api.Dtos.Helpers
 {
@@ -15,6 +16,8 @@ namespace Kapsolah.Api.Dtos.Helpers
 
             CreateMap<CustomerBasketDto, CustomerBasket>();
             CreateMap<BasketItem, BasketItemDto>();
+
+            CreateMap<AddressDto, Address>();
            
         }
     }
