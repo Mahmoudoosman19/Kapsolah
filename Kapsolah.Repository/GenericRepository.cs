@@ -19,6 +19,7 @@ namespace Kapsolah.Repository
         {
             _dbContext = context;
         }
+        
 
         public Task<IReadOnlyList<T>> GetAllAsync()
         {
@@ -30,9 +31,9 @@ namespace Kapsolah.Repository
             return await ApplySpecs(spec).ToListAsync() ;
         }
 
-        public Task<T?> GetAsync(int id)
+        public async Task<T?> GetAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _dbContext.Set<T>().FindAsync(id);
         }
 
         public async Task<int> GetCount(ISpecifications<T> spec)
@@ -44,6 +45,12 @@ namespace Kapsolah.Repository
         {
             return await ApplySpecs(spec).FirstOrDefaultAsync();
         }
+
+        public void UpdateAsync(T entity) => _dbContext.Update(entity);
+        public async Task AddAsync(T entity) => await _dbContext.AddAsync(entity);
+
+        public void DeleteAsync(T entity) =>
+            _dbContext.Remove(entity);
 
         private IQueryable<T> ApplySpecs(ISpecifications<T> spec)
         {

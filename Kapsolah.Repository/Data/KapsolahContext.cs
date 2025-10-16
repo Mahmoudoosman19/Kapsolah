@@ -30,6 +30,7 @@ namespace Kapsolah.Repository.Data
         public DbSet<Medication> medications { get; set; }
         public DbSet<MedicationBrand> medicationsBrands { get; set; }
         public DbSet<MedicationCategory> medicationsCategories { get; set; } 
+        
         #endregion
 
     }

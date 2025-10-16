@@ -18,5 +18,9 @@ namespace Kapsolah.Core.IRepository
         Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
 
         Task<int> GetCount(ISpecifications<T> spec);
+
+        Task AddAsync(T entity);
+        void UpdateAsync(T entity);
+        void DeleteAsync(T entity);
     }
 }

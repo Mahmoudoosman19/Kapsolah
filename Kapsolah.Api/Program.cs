@@ -3,8 +3,11 @@ using Kapsolah.Api.Dtos.Helpers;
 using Kapsolah.Api.Errors;
 using Kapsolah.Api.Middlewares;
 using Kapsolah.Core.IRepository;
+using Kapsolah.Core.Model.Identity;
 using Kapsolah.Repository;
 using Kapsolah.Repository.Data;
+using Kapsolah.Repository.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -42,6 +45,10 @@ namespace Kapsolah.Api
                 var connection = builder.Configuration.GetConnectionString("redis");
                 return ConnectionMultiplexer.Connect(connection);
             });
+            //identity
+            builder.Services.AddDbContext<AppIdentityDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("identity"))
+            );
             #endregion
 
             builder.Services.AddAppicationServices(); 
@@ -73,12 +80,23 @@ namespace Kapsolah.Api
             #region Updating Db and Seeding
             using var scope = app.Services.CreateScope();
             var service = scope.ServiceProvider;
+
             var context = service.GetRequiredService<KapsolahContext>();
+            var identityContext = service.GetRequiredService<AppIdentityDbContext>();
+
             var loggerFactory = service.GetRequiredService<ILoggerFactory>();
             try
             {
+                #region AppContext Migration & DataSeed
                 await context.Database.MigrateAsync();
-                await KapsolahDataSeed.SeedAsync(context);
+                await KapsolahDataSeed.SeedAsync(context); 
+                #endregion
+
+                #region Identity Migration & DataSeed
+                await identityContext.Database.MigrateAsync();
+                var userManager = service.GetRequiredService<UserManager<AppUser>>();
+                await IdentityDataSeed.SeedAsync(userManager); 
+                #endregion
             }
             catch (Exception ex)
             {

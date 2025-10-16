@@ -39,7 +39,7 @@ namespace Kapsolah.Api.Controllers
         public async Task<ActionResult<CustomerBasket>> UpdateBasket(CustomerBasketDto basket)
         {
             var mappedBasket = _mapper.Map<CustomerBasketDto, CustomerBasket>(basket);
-            var createdOrUpdated = _basketRepo.UpdateBasketAsync(mappedBasket);
+            var createdOrUpdated = await _basketRepo.UpdateBasketAsync(mappedBasket);
             if (createdOrUpdated is null) return BadRequest(new ApiResponse(400));
             return Ok(createdOrUpdated);
         }
