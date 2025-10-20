@@ -1,17 +1,17 @@
 ﻿using AutoMapper;
-using Kapsolah.Core.Model.Medication;
+using Kapsolah.Core.Model.Product;
 
 namespace Kapsolah.Api.Dtos.Helpers
 {
-    public class MedicationPictureUrlResolver : IValueResolver<Medication, MedicationToReturnDto, string>
+    public class ProductPictureUrlResolver : IValueResolver<Product, ProductToReturnDto, string>
     {
         private readonly IConfiguration configuration;
 
-        public MedicationPictureUrlResolver(IConfiguration configuration)
+        public ProductPictureUrlResolver(IConfiguration configuration)
         {
             this.configuration = configuration;
         }
-        public string Resolve(Medication source, MedicationToReturnDto destination, string destMember, ResolutionContext context)
+        public string Resolve(Product source, ProductToReturnDto destination, string destMember, ResolutionContext context)
         {
             if (!string.IsNullOrEmpty(source.PictureUrl))
                 return $"{configuration["ApiBaseUrl"]}/{source.PictureUrl}";

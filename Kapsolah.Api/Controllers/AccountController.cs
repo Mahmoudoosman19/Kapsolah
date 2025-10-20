@@ -1,32 +1,43 @@
 ﻿using Kapsolah.Api.Dtos.Account;
 using Kapsolah.Api.Errors;
+using Kapsolah.Core.IService;
 using Kapsolah.Core.Model.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
 
 namespace Kapsolah.Api.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class AccountController : ControllerBase
+   
+    public class AccountController : BaseApiController
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly IAuthService _authService;
 
-        public AccountController(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager)
-        {
+        #region Ctor
+        public AccountController(UserManager<AppUser> userManager, 
+            SignInManager<AppUser> signInManager, 
+            IAuthService authService
+            )
+        { 
             _userManager = userManager;
             _signInManager = signInManager;
+            _authService = authService;
         }
+        #endregion        
 
+        #region Methods
         [HttpPost("login")]
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         {
-            var user = await _userManager.FindByEmailAsync (loginDto.Email);
-            if (user == null) 
+            var user = await _userManager.FindByEmailAsync(loginDto.Email);
+            if (user == null)
                 return Unauthorized(new ApiResponse(401));
-            var result = await _signInManager.CheckPasswordSignInAsync(user,loginDto.Password,false);
+            var result = await _signInManager.CheckPasswordSignInAsync(user, loginDto.Password, false);
             if (!result.Succeeded)
                 return Unauthorized(new ApiResponse(401));
 
@@ -34,7 +45,7 @@ namespace Kapsolah.Api.Controllers
             {
                 DisplayName = user.DisplayName,
                 Email = user.Email,
-                Token = ""
+                Token = await _authService.CreateTokenAsync(user, _userManager)
             });
         }
 
@@ -56,8 +67,24 @@ namespace Kapsolah.Api.Controllers
             {
                 DisplayName = user.DisplayName,
                 Email = user.Email,
-                Token = ""
+                Token = await _authService.CreateTokenAsync(user, _userManager)
             });
         }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<ActionResult<UserDto>> GetCurrentUser()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            var user = await _userManager.FindByEmailAsync(email);
+            return Ok(new UserDto()
+            {
+                DisplayName = user.DisplayName,
+                Email = user.Email,
+                Token = await _authService.CreateTokenAsync(user, _userManager)
+            });
+        }
+
+        #endregion
     }
 }

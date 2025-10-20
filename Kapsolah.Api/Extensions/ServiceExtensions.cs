@@ -7,14 +7,17 @@ using Kapsolah.Core.Model.Identity;
 using Kapsolah.Repository;
 using Kapsolah.Repository.Identity;
 using Kapsolah.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace Kabsolah.Api.Extensions
 {
     public static class ServiceExtensions 
     {
-        public static IServiceCollection AddAppicationServices(this IServiceCollection services)
+        public static IServiceCollection AddAppicationServices(this IServiceCollection services,IConfiguration configuration)
         {
 
             #region Register Services
@@ -22,10 +25,33 @@ namespace Kabsolah.Api.Extensions
             services.AddScoped(typeof(IBasketRepository), typeof(BasketRepository));
             services.AddScoped(typeof(IUnitOfWork),typeof(UnitOfWork));
             services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped(typeof(IProductService),typeof(ProductService));
 
-            services.AddIdentity<AppUser, IdentityRole>()
-               .AddEntityFrameworkStores<AppIdentityDbContext>();
+
             #endregion
+
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters()
+                    {
+                        ValidateAudience = true,
+                        ValidAudience = configuration["JWT:ValidAudience"],
+                        ValidateIssuer = true,
+                        ValidIssuer = configuration["JWT:ValidIssuer"],
+                        ValidateIssuerSigningKey = true,
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:SecretKey"])),
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.FromDays( double.Parse(configuration["JWT:DurationInDays"]))
+
+                    };
+
+                });
+                
 
             services.AddAutoMapper(typeof(MappingProfiles));
 

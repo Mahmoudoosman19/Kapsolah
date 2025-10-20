@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Kapsolah.Core.Model.Medication
+namespace Kapsolah.Core.Model.Product
 {
-    public class Medication : BaseEntity
+    public class Product : BaseEntity
     {
         public string Name { get; set; }
         public string Description { get; set; }
@@ -14,9 +14,9 @@ namespace Kapsolah.Core.Model.Medication
         public decimal Price { get; set; }
 
         public int BrandId { get; set; }
-        public MedicationBrand Brand { get; set; }
+        public ProductBrand Brand { get; set; }
 
         public int CategoryId { get; set; }
-        public MedicationCategory Category { get; set; }
+        public ProductCategory Category { get; set; }
     }
 }

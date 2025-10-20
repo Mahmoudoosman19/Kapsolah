@@ -1,11 +1,13 @@
 ﻿using Kapsolah.Core.IRepository;
 using Kapsolah.Core.IService;
-using Kapsolah.Core.Model.Medication;
+using Kapsolah.Core.Model.Product;
 using Kapsolah.Core.Model.Order_Aggregate;
+using Kapsolah.Core.Specifications;
 using Kapsolah.Repository.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -44,7 +46,7 @@ namespace Kapsolah.Services
             {
                 foreach (var item in basket.BasketItems)
                 {
-                    var med = await _unitOfWork.Repository<Medication>().GetAsync(item.Id);
+                    var med = await _unitOfWork.Repository<Product>().GetAsync(item.Id);
                     var productItemOredered = new ProductItemOrdered(med.Id, med.Name, med.PictureUrl);
                     var orderItem = new OrderItem(productItemOredered, med.Price, item.Quantity);
                     orderItems.Add(orderItem);
@@ -65,14 +67,31 @@ namespace Kapsolah.Services
             return order;
         }
 
-        public Task<Order?> GetOrderByIdForUserAsync(int orderId, string buyerEmail)
+        public async Task<Order?> GetOrderByIdForUserAsync(int orderId, string buyerEmail)
         {
-            throw new NotImplementedException();
+            var orderRepo = _unitOfWork.Repository<Order>();
+            var spec = new OrderSpecifications(orderId, buyerEmail);
+            var order = await orderRepo.GetWithSpecsAsync(spec);
+            if(order == null) return null;
+            return order;
         }
 
-        public Task<IReadOnlyList<Order>> GetOrdersForUserAsync(string buyerEmail)
+        public async Task<IReadOnlyList<Order>> GetOrdersForUserAsync(string buyerEmail)
         {
-            throw new NotImplementedException();
+            var orderRepo = _unitOfWork.Repository<Order>();
+            var spec = new OrderSpecifications(buyerEmail);
+            var orders = await orderRepo.GetAllWithSpecAsync(spec);
+            return orders;
         }
+
+        public async Task<IReadOnlyList<DeliveryMethod>> GetDeliveryMethodsAsync()
+        {
+            var deliveryMethodRepo = _unitOfWork.Repository<DeliveryMethod>();
+            var deliveryMethod = await deliveryMethodRepo.GetAllAsync();
+            return deliveryMethod;
+        }
+
+
+
     }
 }

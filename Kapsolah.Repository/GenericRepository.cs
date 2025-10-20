@@ -21,10 +21,8 @@ namespace Kapsolah.Repository
         }
         
 
-        public Task<IReadOnlyList<T>> GetAllAsync()
-        {
-            throw new NotImplementedException();
-        }
+        public async Task<IReadOnlyList<T>> GetAllAsync() => await _dbContext.Set<T>().ToListAsync();
+        
 
         public async Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec)
         {
