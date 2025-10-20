@@ -1,28 +1,29 @@
-﻿using Kapsolah.Core.Model.Medication;
+﻿
+using Kapsolah.Core.Model.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Kapsolah.Core.Specifications.MedicationSpecifications
+namespace Kapsolah.Core.Specifications.ProductSpecifications
 {
-    public class MedicationWithBrandAndCategorySpecs : BaseSpecifications<Medication>
+    public class ProductWithBrandAndCategorySpecs : BaseSpecifications<Product>
     {
-        public MedicationWithBrandAndCategorySpecs(MedicationSpecificationsParams medParams) 
+        public ProductWithBrandAndCategorySpecs(ProductSpecificationsParams productParams) 
             : base(m=>
-                (string.IsNullOrEmpty(medParams.Search) || m.Name.ToLower().Contains(medParams.Search)) &&
-                (!medParams.BrandId.HasValue    || m.BrandId == medParams.BrandId) &&
-                (!medParams.CategoryId.HasValue || m.CategoryId == medParams.CategoryId)
+                (string.IsNullOrEmpty(productParams.Search) || m.Name.ToLower().Contains(productParams.Search)) &&
+                (!productParams.BrandId.HasValue    || m.BrandId == productParams.BrandId) &&
+                (!productParams.CategoryId.HasValue || m.CategoryId == productParams.CategoryId)
             )
         {
             Includes.Add(m => m.Brand);
             Includes.Add(m => m.Category);
 
             #region Sorting
-            if (!string.IsNullOrEmpty(medParams.Sort))
+            if (!string.IsNullOrEmpty(productParams.Sort))
             {
-                switch (medParams.Sort)
+                switch (productParams.Sort)
                 {
                     case "price":
                         AddOrderBy(m => m.Price);
@@ -39,10 +40,10 @@ namespace Kapsolah.Core.Specifications.MedicationSpecifications
                 AddOrderBy(m => m.Name);
             #endregion
 
-            ApplyPagination((medParams.PageIndex - 1) * medParams.PageSize, medParams.PageSize);
+            ApplyPagination((productParams.PageIndex - 1) * productParams.PageSize, productParams.PageSize);
         }
 
-        public MedicationWithBrandAndCategorySpecs(int id) : base(m=>m.Id == id)
+        public ProductWithBrandAndCategorySpecs(int id) : base(m=>m.Id == id)
         {
             Includes.Add(m => m.Brand);
             Includes.Add(m => m.Category);

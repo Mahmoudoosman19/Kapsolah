@@ -1,4 +1,4 @@
-﻿using Kapsolah.Core.Model.Medication;
+﻿using Kapsolah.Core.Model.Product;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace Kapsolah.Repository.Data.Configurations
 {
-    public class MedicationConfigurations : IEntityTypeConfiguration<Medication>
+    public class ProductConfigurations : IEntityTypeConfiguration<Product>
     {
-        public void Configure(EntityTypeBuilder<Medication> builder)
+        public void Configure(EntityTypeBuilder<Product> builder)
         {
             builder.Property(p => p.Name)
                 .IsRequired()

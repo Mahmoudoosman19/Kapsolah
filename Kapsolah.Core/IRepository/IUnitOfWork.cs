@@ -1,5 +1,5 @@
 ﻿using Kapsolah.Core.Model;
-using Kapsolah.Core.Model.Medication;
+using Kapsolah.Core.Model.Product;
 using Kapsolah.Core.Model.Order_Aggregate;
 using System;
 using System.Collections.Generic;

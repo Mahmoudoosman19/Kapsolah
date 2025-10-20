@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Kapsolah.Core.Model.Medication
+namespace Kapsolah.Core.Model.Product
 {
-    public class MedicationCategory : BaseEntity
+    public class ProductCategory : BaseEntity
     {
         public string Name { get; set; }
     }

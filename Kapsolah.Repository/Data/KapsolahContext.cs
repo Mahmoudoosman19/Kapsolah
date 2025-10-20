@@ -1,4 +1,4 @@
-﻿using Kapsolah.Core.Model.Medication;
+﻿using Kapsolah.Core.Model.Product;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -27,9 +27,9 @@ namespace Kapsolah.Repository.Data
         #endregion
 
         #region DB_Sets
-        public DbSet<Medication> medications { get; set; }
-        public DbSet<MedicationBrand> medicationsBrands { get; set; }
-        public DbSet<MedicationCategory> medicationsCategories { get; set; } 
+        public DbSet<Product> products { get; set; }
+        public DbSet<ProductBrand> productsBrands { get; set; }
+        public DbSet<ProductCategory> productsCategories { get; set; } 
         
         #endregion
 

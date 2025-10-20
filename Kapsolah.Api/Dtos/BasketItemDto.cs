@@ -7,7 +7,7 @@ namespace Kapsolah.Api.Dtos
         [Required]
         public int Id { get; set; }
         [Required]
-        public string MedicationName { get; set; }
+        public string ProductName { get; set; }
         [Required]
         public string PictureUrl { get; set; }
         [Required]

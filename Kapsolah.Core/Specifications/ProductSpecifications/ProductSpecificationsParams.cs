@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Kapsolah.Core.Specifications.MedicationSpecifications
+namespace Kapsolah.Core.Specifications.ProductSpecifications
 {
-    public class MedicationSpecificationsParams
+    public class ProductSpecificationsParams
     {
         //Pagination
         private const int MaxPageSize = 10;

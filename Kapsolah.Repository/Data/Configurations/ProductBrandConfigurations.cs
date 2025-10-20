@@ -1,4 +1,4 @@
-﻿using Kapsolah.Core.Model.Medication;
+﻿using Kapsolah.Core.Model.Product;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace Kapsolah.Repository.Data.Configurations
 {
-    public class MedicationCategoryConfigurations : IEntityTypeConfiguration<MedicationCategory>
+    public class ProductBrandConfigurations : IEntityTypeConfiguration<ProductBrand>
     {
-        public void Configure(EntityTypeBuilder<MedicationCategory> builder)
+        public void Configure(EntityTypeBuilder<ProductBrand> builder)
         {
-            builder.Property(c => c.Name)
+            builder.Property(b => b.Name)
                 .IsRequired();
         }
     }

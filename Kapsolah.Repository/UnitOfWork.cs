@@ -1,6 +1,6 @@
 ﻿using Kapsolah.Core.IRepository;
 using Kapsolah.Core.Model;
-using Kapsolah.Core.Model.Medication;
+using Kapsolah.Core.Model.Product;
 using Kapsolah.Core.Model.Order_Aggregate;
 using Kapsolah.Repository.Data;
 using StackExchange.Redis;

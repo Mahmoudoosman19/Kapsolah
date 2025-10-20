@@ -1,6 +1,7 @@
 using Kabsolah.Api.Extensions;
 using Kapsolah.Api.Dtos.Helpers;
 using Kapsolah.Api.Errors;
+using Kapsolah.Api.Extensions;
 using Kapsolah.Api.Middlewares;
 using Kapsolah.Core.IRepository;
 using Kapsolah.Core.Model.Identity;
@@ -50,8 +51,8 @@ namespace Kapsolah.Api
                 options.UseSqlServer(builder.Configuration.GetConnectionString("identity"))
             );
             #endregion
-
-            builder.Services.AddAppicationServices(); 
+            builder.Services.AddIdentityService();
+            builder.Services.AddAppicationServices(builder.Configuration); 
             #endregion
 
 
@@ -72,9 +73,12 @@ namespace Kapsolah.Api
 
             app.UseStaticFiles();
 
-            app.UseAuthorization();
 
             app.MapControllers(); 
+
+            app.UseAuthentication();
+
+            app.UseAuthorization();
             #endregion
 
             #region Updating Db and Seeding
