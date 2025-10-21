@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Kapsolah.Api.Dtos;
 using Kapsolah.Api.Dtos.Helpers;
+using Kapsolah.Api.Helpers;
 using Kapsolah.Core.IRepository;
 using Kapsolah.Core.IService;
 using Kapsolah.Core.Model.Product;
@@ -35,6 +36,7 @@ namespace Kapsolah.Api.Controllers
         #endregion
 
         #region Methods
+        [Cached(600)]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Pagination<ProductToReturnDto>>>> GetAllProducts([FromQuery]ProductSpecificationsParams productParams)
         {

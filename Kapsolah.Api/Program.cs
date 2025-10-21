@@ -51,6 +51,7 @@ namespace Kapsolah.Api
                 options.UseSqlServer(builder.Configuration.GetConnectionString("identity"))
             );
             #endregion
+
             builder.Services.AddIdentityService();
             builder.Services.AddAppicationServices(builder.Configuration); 
             #endregion

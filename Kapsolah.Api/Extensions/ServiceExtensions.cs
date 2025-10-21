@@ -21,6 +21,7 @@ namespace Kabsolah.Api.Extensions
         {
 
             #region Register Services
+            services.AddSingleton(typeof(IResponseCacheService),typeof(ResponseCacheService));
             //services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped(typeof(IBasketRepository), typeof(BasketRepository));
             services.AddScoped(typeof(IUnitOfWork),typeof(UnitOfWork));
