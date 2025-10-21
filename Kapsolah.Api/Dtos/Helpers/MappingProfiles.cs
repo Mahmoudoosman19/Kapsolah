@@ -4,6 +4,7 @@ using Kapsolah.Api.Dtos.Order;
 using Kapsolah.Core.Model.Basket;
 using Kapsolah.Core.Model.Product;
 using Kapsolah.Core.Model.Order_Aggregate;
+using UserAddress = Kapsolah.Core.Model.Identity.Address;
 
 namespace Kapsolah.Api.Dtos.Helpers
 {
@@ -20,6 +21,8 @@ namespace Kapsolah.Api.Dtos.Helpers
             CreateMap<BasketItem, BasketItemDto>();
 
             CreateMap<AddressDto, Address>();
+            CreateMap<UserAddress, AddressDto>();
+            CreateMap<AddressDto,UserAddress>();
 
             CreateMap<order, OrderToReturnDto>()
                 .ForMember(d => d.DeliveryMethod, o => o.MapFrom(s => s.DeliveryMethod.ShortName))
